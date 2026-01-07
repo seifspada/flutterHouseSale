@@ -10,7 +10,9 @@ class HomePage extends StatelessWidget {
     return Column(
       children: [
         OfferPage(),
-        Expanded(child: ListView(children: [ItemHome(), ItemHome(), ItemHome()])),
+        Expanded(
+          child: ListView(children: [ItemHome(), ItemHome(), ItemHome()]),
+        ),
       ],
     );
   }

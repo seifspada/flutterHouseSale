@@ -2,21 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 class OfferPage extends StatelessWidget {
-  final List<String> imageUrls = [
-    'https://images.unsplash.com/photo-1658568494930-ced18b37e5e4?ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=60',
-    'https://i.pinimg.com/236x/cb/cb/1c/cbcb1cf8c99d5ddbd33f7c0543c217bf.jpg',
-    'https://zerofeelisted.com/blog/wp-content/uploads/2024/04/I-Accepted-An-Offer-On-My-HouseNow-What-1024x573.jpg',
+  OfferPage({Key? key}) : super(key: key);
+
+  final List<String> images = [
+    'assets/img1.jpg',
+    'assets/img2.png',
+    'assets/img3.png',
   ];
 
   @override
   Widget build(BuildContext context) {
     return CarouselSlider(
-      items: imageUrls
+      items: images
           .map(
-            (url) => ClipRRect(
+            (imagePath) => ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                url,
+              child: Image.asset(
+                imagePath,
                 fit: BoxFit.cover,
                 width: double.infinity,
               ),
@@ -24,15 +26,15 @@ class OfferPage extends StatelessWidget {
           )
           .toList(),
       options: CarouselOptions(
-        height: 400,
+        height: 200, // ✅ Reduced height to fit better
         aspectRatio: 16 / 9,
         viewportFraction: 0.8,
         initialPage: 0,
         enableInfiniteScroll: true,
         reverse: false,
         autoPlay: true,
-        autoPlayInterval: Duration(seconds: 3),
-        autoPlayAnimationDuration: Duration(milliseconds: 800),
+        autoPlayInterval: const Duration(seconds: 3),
+        autoPlayAnimationDuration: const Duration(milliseconds: 800),
         autoPlayCurve: Curves.fastOutSlowIn,
         enlargeCenterPage: true,
         enlargeFactor: 0.3,
